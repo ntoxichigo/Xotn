@@ -1,0 +1,44 @@
+[package]
+name = "xotn-memory"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.92"
+description = "Xotn memory plane - unified vector/graph DB for knowledge and history"
+authors = ["Xotn Contributors"]
+license = "MIT OR Apache-2.0"
+
+[dependencies]
+xotn-core = { path = "../xotn-core" }
+xotn-types = { path = "../xotn-types" }
+tokio = { workspace = true }
+tokio-stream = { workspace = true }
+futures = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+thiserror = { workspace = true }
+anyhow = { workspace = true }
+tracing = { workspace = true }
+uuid = { workspace = true }
+chrono = { workspace = true }
+async-trait = { workspace = true }
+
+# Vector database (LanceDB)
+lancedb = { version = "0.10", optional = true }
+
+# Graph database (HelixDB)
+helixdb = { version = "0.1", optional = true }
+
+# Local embeddings
+candle-core = { version = "0.6", optional = true }
+candle-nn = { version = "0.6", optional = true }
+candle-transformers = { version = "0.6", optional = true }
+
+[dev-dependencies]
+tokio-test = { workspace = true }
+tracing-test = { workspace = true }
+
+[features]
+default = ["lancedb", "helixdb", "embeddings"]
+lancedb = ["dep:lancedb"]
+helixdb = ["dep:helixdb"]
+embeddings = ["dep:candle-core", "dep:candle-nn", "dep:candle-transformers"]

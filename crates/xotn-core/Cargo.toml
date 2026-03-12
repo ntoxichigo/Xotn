@@ -1,0 +1,28 @@
+[package]
+name = "xotn-core"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.92"
+description = "Xotn microkernel - capability-based resource management"
+authors = ["Xotn Contributors"]
+license = "MIT OR Apache-2.0"
+
+[dependencies]
+tokio = { workspace = true }
+tokio-stream = { workspace = true }
+futures = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+thiserror = { workspace = true }
+anyhow = { workspace = true }
+tracing = { workspace = true }
+uuid = { workspace = true }
+chrono = { workspace = true }
+async-trait = { workspace = true }
+wasmtime = { workspace = true }
+wasmtime-wasi = { workspace = true }
+wasmparser = { workspace = true }
+
+[dev-dependencies]
+tokio-test = { workspace = true }
+tracing-test = { workspace = true }
